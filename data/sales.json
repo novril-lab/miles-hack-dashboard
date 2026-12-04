@@ -1,0 +1,90 @@
+{
+  "updated_at": "2026/12/4 12:05",
+  "usdjpy": 160.74,
+  "sales": [
+    {
+      "prog": "カタール Avios",
+      "badge": "あと3日",
+      "badge_type": "warn",
+      "detail": "最大70%ボーナス（最安1.35¢）\nBA/イベリア/AYと1:1即時移行可",
+      "deadline": "12/7 05:59",
+      "ended": false,
+      "preset_label": "カタール Avios (最大70%)",
+      "preset_cents": 1.35,
+      "tiers": [
+        { "min_base": 1000, "bonus": 0, "cents": 2.80 },
+        { "min_base": 3000, "bonus": 30, "cents": 1.92 },
+        { "min_base": 11000, "bonus": 50, "cents": 1.53 },
+        { "min_base": 21000, "bonus": 70, "cents": 1.35 }
+      ]
+    },
+    {
+      "prog": "Aeroplan",
+      "badge": "あと6日",
+      "badge_type": "info",
+      "detail": "最大100%ボーナス（約1.31¢）\nスターアライアンス燃油ゼロ",
+      "deadline": "12/11 16:59",
+      "ended": false,
+      "preset_label": "Aeroplan (最大100%)",
+      "preset_cents": 1.31,
+      "tiers": [
+        { "min_base": 2000, "bonus": 0, "cents": 2.62 },
+        { "min_base": 5000, "bonus": 50, "cents": 1.75 },
+        { "min_base": 30000, "bonus": 75, "cents": 1.50 },
+        { "min_base": 90000, "bonus": 100, "cents": 1.31 }
+      ]
+    },
+    {
+      "prog": "アラスカ Atmos",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大90〜100%ボーナス（約1.88¢〜）\n※登録後10日間は購入不可",
+      "deadline": "12/20 16:59",
+      "ended": false,
+      "preset_label": "アラスカ Atmos (最大100%)",
+      "preset_cents": 1.88,
+      "default_preset": true,
+      "tiers": [
+        { "min_base": 1000, "bonus": 0, "cents": 3.76 },
+        { "min_base": 5000, "bonus": 80, "cents": 2.09 },
+        { "min_base": 15000, "bonus": 90, "cents": 1.98 },
+        { "min_base": 30000, "bonus": 100, "cents": 1.88 }
+      ]
+    },
+    {
+      "prog": "Flying Blue",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大80%ボーナス（税込1.82¢）\n12月KIX-欧州ビジネス25%OFF連動",
+      "deadline": "12/22 07:59",
+      "ended": false,
+      "preset_label": "Flying Blue (最大80%)",
+      "preset_cents": 1.82
+    },
+    {
+      "prog": "ヴァージン FC",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大80%ボーナス（US 1.39¢）\nANAファースト/ビジネス用",
+      "deadline": "2027/1/1 08:59",
+      "ended": false,
+      "preset_label": "ヴァージン FC (最大80% US)",
+      "preset_cents": 1.39,
+      "tiers": [
+        { "min_base": 1000, "bonus": 0, "cents": 3.05 },
+        { "min_base": 5000, "bonus": 20, "cents": 2.13 },
+        { "min_base": 40000, "bonus": 50, "cents": 1.69 },
+        { "min_base": 80000, "bonus": 70, "cents": 1.48 },
+        { "min_base": 125000, "bonus": 80, "cents": 1.39 }
+      ]
+    },
+    {
+      "prog": "アメリカン AA",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大50%オフ",
+      "deadline": "12/3 終了済",
+      "ended": true
+    }
+  ]
+}
