@@ -48,6 +48,8 @@
 
 `miles-hack-dashboard-pickle.html` は、Pickleを使っている人に配布するための単体HTMLです（セール情報もファイル内蔵なので、この1枚だけで動きます）。
 
+配布用URL: https://novril-lab.github.io/miles-hack-dashboard/miles-hack-dashboard-pickle.html
+
 1. `miles-hack-dashboard-pickle.html` をダウンロードする
 2. 自分のPickleのチャットに添付して「このHTMLでミニアプリを作って」と送る
 3. 検索ボタン付きの自分専用ミニアプリとして使えます
