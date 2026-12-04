@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>マイルハックダッシュボード</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-sub: #f0f2f5;
+    --text: #111827;
+    --text-sub: #4b5563;
+    --border: #e5e7eb;
+    --accent: #0f4c81;
+    --accent-soft: #e8f0f8;
+    --green: #047857;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-sub: #222631;
+      --text: #f3f4f6;
+      --text-sub: #9ca3af;
+      --border: #2d3340;
+      --accent: #60a5fa;
+      --accent-soft: #1e293b;
+      --green: #34d399;
+      --green-soft: #064e3b;
+      --amber: #fbbf24;
+      --amber-soft: #451a03;
+      --red: #f87171;
+      --red-soft: #450a0a;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 14px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 14px 0;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: var(--surface-sub);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 4px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Filters */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip.active { color: #0f1115; }
+  }
+
+  /* Grid & Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .prog {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .route {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 2px 0 6px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .b-zero { background: var(--green-soft); color: var(--green); }
+  .b-fee { background: var(--amber-soft); color: var(--amber); }
+  .b-warn { background: var(--red-soft); color: var(--red); }
+  .b-info { background: var(--accent-soft); color: var(--accent); }
+
+  .miles-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .miles-num {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .miles-unit { font-size: 12px; color: var(--text-sub); font-weight: 600; }
+  .sub-text { font-size: 13px; color: var(--text-sub); margin: 4px 0 0; }
+  .detail-box {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 13px;
+  }
+  .detail-box p { margin: 4px 0; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Section Titles */
+  .sec-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-title:first-child { margin-top: 0; }
+
+  /* Calculator */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+  input[type="number"], input[type="text"], select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .field-full { grid-column: 1 / -1; }
+  .calc-result {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .calc-big {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  /* Checklist */
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+  .chk-label { font-size: 14px; }
+  .chk-item.done .chk-label {
+    text-decoration: line-through;
+    color: var(--text-sub);
+  }
+
+  /* Links & Action Buttons */
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ext-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--surface-sub);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .prompt-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .prompt-btn { color: #0f1115; }
+  }
+  .note-box {
+    background: var(--surface-sub);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 10px;
+  }
+  .tab-jump-link {
+    color: #7c3aed;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tab-jump-link {
+      color: #a78bfa;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>✈️ マイルハックダッシュボード</h1>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="sweet">お得ルート</button>
+    <button class="tab-btn" data-tab="alaska">アラスカ1500</button>
+    <button class="tab-btn" data-tab="buy">バイマイル</button>
+    <button class="tab-btn" data-tab="check">検索・リンク</button>
+  </nav>
+
+  <!-- TAB 1: スイートスポット -->
+  <section id="tab-sweet" class="panel active">
+    <div class="filter-bar">
+      <button class="chip active" data-area="all">すべて (15)</button>
+      <button class="chip" data-area="asia">アジア・台湾</button>
+      <button class="chip" data-area="long">欧米・中東</button>
+      <button class="chip" data-area="latam">南米</button>
+      <button class="chip" data-zero="1">燃油ゼロ系のみ</button>
+    </div>
+
+    <div id="sweet-grid" class="grid grid-2"></div>
+
+    <div class="note-box">
+      <strong>💡 基本の3原則：</strong>①ANA/JALのハイシーズン値上げを回避（通年固定レート） ②燃油サーチャージをゼロ化（AA・Aeroplan・アラスカ） ③距離制チャートの抜け道（短距離ほど割安）。※諸税（数千円〜）は別途。
+    </div>
+  </section>
+
+  <!-- TAB 2: アラスカ1,500mi未満 攻略 -->
+  <section id="tab-alaska" class="panel">
+    <div class="sec-title">🎯 アラスカ（Atmos Rewards）1,500マイル未満の狙い目（全世界共通）</div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="badges">
+        <span class="badge b-zero">エコノミー 7,500〜</span>
+        <span class="badge b-info">ビジネス 15,000〜</span>
+        <span class="badge b-zero">燃油ほぼゼロ</span>
+      </div>
+      <div class="sub-text">提携：JAL・スターラックス・キャセイ・マレーシア・大韓・フィンエアー・BA・イベリア・AA・LATAM等（※最低値・便により上位レートあり）。<br>諸費用：<strong>燃油ゼロ</strong>（BA等の一部欧州便を除く）／<strong>提携便発券手数料 片道1人$20</strong>（取消時も返金不可）／空港諸税別途。</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="prog">🇯🇵 日本（関空・東京・神戸）発着</div>
+        <p class="sub-text">・ソウル（約530〜760mi）<br>・上海（約820〜1,100mi）／北京（約1,100〜1,310mi）<br>・台北・高雄（約1,060〜1,360mi）<br>※関空⇔台北はJX自社(30k+燃油)の半額以下</p>
+      </div>
+      <div class="card">
+        <div class="prog">🇯🇵 福岡・沖縄発の穴場</div>
+        <p class="sub-text">・福岡⇔香港（約1,270mi）／沖縄⇔香港（約890mi）<br>・福岡⇔マニラ（約1,440mi）<br>・沖縄⇔台北（約405mi）・高雄<br>※キャセイ・JAL・JXで15,000Mビジネス狙い</p>
+      </div>
+      <div class="card">
+        <div class="prog">🌏 アジア内（台北・KL・バンコク・ダナン発）</div>
+        <p class="sub-text">・台北発(JX)：ハノイ・ダナン・ホーチミン・チェンマイ・マニラ・セブ・香港<br>・KL発(MH)：シンガポール・バンコク・ジャカルタ・バリ・ダナン<br>・バンコク発：香港(CX/RJ)・KL(MH/RJ)・マニラ(PR)<br>・ダナン発：マニラ(PR)・台北/台中(JX)・KL(MH)</p>
+      </div>
+      <div class="card">
+        <div class="prog">🇪🇺🇺🇸 欧州・米大陸の1,500mi以下</div>
+        <p class="sub-text">・欧州内(BA/IB/AY)：ロンドン⇔パリ/ローマ/チューリッヒ、ヘルシンキ⇔欧州主要都市<br>・米大陸(AA/LA)：マイアミ⇔カルタヘナ(コロンビア)、NY⇔トロント/モントリオール等</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px; border-color: var(--amber);">
+      <div class="prog" style="color:var(--amber);">⚠️ 1,500miを超える注意路線（次の距離帯に跳ね上がる）</div>
+      <div class="sub-text">関空⇔香港（約1,545mi）／バンコク⇔台北（約1,547mi）／東京⇔香港（約1,800mi）／関空⇔マニラ（約1,665mi）／ダナン⇔ソウル（約1,851mi）</div>
+    </div>
+
+    <div class="card" style="margin-top:10px; border-color: var(--accent);">
+      <div class="prog" style="color:var(--accent);">🔀 ストップオーバー＆Multi-city裏ワザ（最大14日滞在）</div>
+      <div class="sub-text" style="margin-top:6px;">
+        ・<strong>公式ルール</strong>：欧州・中東・米大陸などの国際線乗継はストップオーバー可（計1,500mi以内なら15,000Mのまま2都市周遊可）。<br>
+        ・<strong>アジア内の裏ワザ（Multi-city検索）</strong>：公式はアジア域内不可だが、TPE経由(JX)の「沖縄⇔台北⇔ダナン/ハノイ/マニラ/香港」「福岡⇔台北⇔香港/マカオ/釜山」、マニラ経由(PR)「香港→マニラ→台北」、仁川経由(KE)「福岡→仁川→大連/北京/青島」が15,000Mで通る現行挙動あり。<br>
+        ※同じ国同士の発着は不可・台湾はTPEのみ（台中RMQ不可）。予約画面で15,000M表示を都度確認すること。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: バイマイル＆計算機 -->
+  <section id="tab-buy" class="panel">
+    <div class="sec-title">🧮 バイマイル 円換算シミュレーター</div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="calc-grid">
+        <label class="field">
+          必要マイル数
+          <input type="number" id="c-miles" value="15000" step="1000" min="1000">
+        </label>
+        <label class="field">
+          1マイル単価 (US¢)
+          <input type="number" id="c-cents" value="1.88" step="0.01" min="0.5">
+        </label>
+        <label class="field">
+          ドル円レート (日次更新)
+          <input type="number" id="c-fx" value="160.74" step="0.01" min="80">
+        </label>
+        <label class="field">
+          プログラム選択
+          <select id="c-preset">
+            <option value="">カスタム入力</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result">
+        <div>
+          <div class="meta">購入総額の目安（クレカ外貨手数料別）</div>
+          <div class="calc-big" id="c-yen">約 43,710 円</div>
+        </div>
+        <div class="meta" id="c-usd">US$282.00（約2.91円/マイル）</div>
+      </div>
+      <div id="c-tier-info" class="note-box" style="margin-top:8px; display:none;"></div>
+    </div>
+
+    <div class="sec-title" id="sales-title">🔥 バイマイル・移行セール状況（2026/12/4時点）</div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>プログラム</th><th>内容・目安単価</th><th>日本時間 締切</th></tr>
+          </thead>
+          <tbody id="sales-tbody"></tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <strong>📌 マリオット移行ルール：</strong>基本3:1。60,000pt単位で+5,000マイル（=25,000M）。ただし<strong>AAはボーナス対象外</strong>（60,000pt=20,000M）。<br>
+        <strong>📌 失効・ロック注意：</strong>アラスカは24ヶ月無活動で一時ロック・3年で閉鎖／Aeroplanは36ヶ月無活動で失効。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 空席調査条件 & 口座・リンク -->
+  <section id="tab-check" class="panel">
+    <div class="sec-title">🔍 ルート・空席検索の条件</div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="calc-grid" style="margin-bottom:0;">
+        <label class="field">
+          出発地
+          <input type="text" data-save="miles_req_from" placeholder="例: 関空(KIX) / 東京">
+        </label>
+        <label class="field">
+          行き先
+          <input type="text" data-save="miles_req_to" placeholder="例: 台北、KL、欧州">
+        </label>
+        <label class="field field-full">
+          時期・だいたいの日程
+          <input type="text" data-save="miles_req_date" placeholder="例: 2027年2月頃・3〜5泊">
+        </label>
+        <label class="field">
+          座席クラス
+          <select data-save="miles_req_class">
+            <option value="ビジネス">ビジネス</option>
+            <option value="ファースト">ファースト</option>
+            <option value="エコノミー">エコノミー</option>
+          </select>
+        </label>
+        <label class="field">
+          人数
+          <select data-save="miles_req_pax">
+            <option value="1名">1名</option>
+            <option value="2名">2名</option>
+            <option value="3名">3名</option>
+            <option value="4名">4名</option>
+          </select>
+        </label>
+        <label class="field field-full">
+          こだわり・メモ（任意）
+          <input type="text" data-save="miles_req_note" placeholder="例: 燃油ゼロ優先、直行便希望など">
+        </label>
+      </div>
+      <a class="prompt-btn" href="prompt:マイルハックダッシュボードに入力した条件で、お得な特典航空券のルートと空席を検索してください。">
+        🔍 この条件でピクルに検索を頼む
+      </a>
+    </div>
+
+    <div class="sec-title">🔗 公式リンク</div>
+    <div class="card">
+      <div class="link-list">
+        <a class="ext-link" href="https://www.alaskaair.com/atmosrewards" target="_blank" rel="noopener">
+          <span>アラスカ航空 Atmos Rewards 公式</span><span>↗</span>
+        </a>
+        <a class="ext-link" href="https://www.aa.com/" target="_blank" rel="noopener">
+          <span>アメリカン航空 AAdvantage 公式</span><span>↗</span>
+        </a>
+        <a class="ext-link" href="https://www.qatarairways.com/en/Privilege-Club/buy-gift-transfer.html" target="_blank" rel="noopener">
+          <span>カタール航空 Privilege Club（Avios購入）</span><span>↗</span>
+        </a>
+        <a class="ext-link" href="https://www.ana.co.jp/ja/jp/guide/amc/award/tk/usage/" target="_blank" rel="noopener">
+          <span>ANA 提携航空会社特典 ご利用条件</span><span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SWEET_SPOTS = [
+  {
+    area: "asia", zero: 1,
+    prog: "アラスカ航空 (Atmos Rewards)",
+    route: "🌍 1,500mi未満（直行＆無料ストップオーバー）",
+    miles: "15,000", unit: "ビジネス片道（エコ7,500）",
+    fuel: "燃油ほぼゼロ", book: "Web（Multi-city可）",
+    trick: "関空⇔台北JXは自社(30k+燃油)の半額以下。さらにMulti-city検索を使えば沖縄⇔台北⇔ダナン等や欧州内でも最大14日ストップオーバーが15,000Mのまま組める（詳細は「<span class=\"tab-jump-link\" role=\"button\" tabindex=\"0\" data-jump-tab=\"alaska\">アラスカ1500</span>」タブ）。",
+    earn: "マリオット移行／バイマイル（日本住所はターゲット差注意・登録10日制限）",
+    warn: "15,000Mは最低値。同じ国同士不可・台湾はTPEのみ（台中RMQ不可）。"
+  },
+  {
+    area: "asia", zero: 1,
+    prog: "アメリカン航空 (AAdvantage)",
+    route: "🇹🇭🇲🇾🇭🇰 JAL/CX/MH 日本⇔東南アジア・香港・中国・台湾",
+    miles: "30,000", unit: "ビジネス片道",
+    fuel: "燃油完全ゼロ", book: "Web / 電話",
+    trick: "Asia Region 2全域が一律30,000M・燃油ゼロ。JAL以外にキャセイ(香港経由)・マレーシア航空(KL経由)も使え、地方発のJAL国内線乗継込みも同額。",
+    earn: "マリオット移行（※60,000ptボーナス対象外で純粋3:1）／バイマイル",
+    warn: "ストップオーバー不可（24時間以内の乗継のみ）。JALの特典枠開放タイミングに左右される。"
+  },
+  {
+    area: "long", zero: 1,
+    prog: "アメリカン航空 (AAdvantage)",
+    route: "🇶🇦 カタール航空 Qsuite 日本⇔ドーハ",
+    miles: "40,000", unit: "ビジネス片道（F 50,000）",
+    fuel: "燃油完全ゼロ", book: "Web / 電話",
+    trick: "世界最高峰ビジネスQsuiteが片道4万M＋諸税数千円。BA Avios経由だと必要マイルや諸税がかさみやすい。",
+    earn: "マリオット移行（純粋3:1）／バイマイル",
+    warn: "Qsuiteは人気が高く、特典枠の争奪戦になりやすい。"
+  },
+  {
+    area: "asia", zero: 1,
+    prog: "エア・カナダ (Aeroplan)",
+    route: "🇸🇬🇹🇭 スタアラ アジア・オセアニア 1,001〜2,000mi",
+    miles: "30,000", unit: "ビジネス片道",
+    fuel: "燃油完全ゼロ", book: "Web（提携手数料CA$39）",
+    trick: "ANAやタイ航空に乗っても燃油ゼロ。+5,000Mで最大45日のストップオーバーを片道に追加できる。",
+    earn: "マリオット移行（25,000M/6万pt）／バイマイル（12/11まで最大100%）",
+    warn: "直前予約や提携ダイナミック枠は高めになることがある。"
+  },
+  {
+    area: "long", zero: 1,
+    prog: "エア・カナダ (Aeroplan)",
+    route: "🇪🇺 スタアラ 2,001〜5,000mi（東南アジア〜日本〜欧州等）",
+    miles: "52,500", unit: "ビジネス片道",
+    fuel: "燃油完全ゼロ", book: "Web（提携手数料CA$39）",
+    trick: "ルフトハンザやオーストリア航空など燃油が高い欧州系に乗るほど、現金で数万円単位の節約になる。",
+    earn: "マリオット移行／バイマイル",
+    warn: "ユナイテッド便はダイナミック価格。+5,000Mストップオーバーと相性抜群。"
+  },
+  {
+    area: "long", zero: 0,
+    prog: "ヴァージン・アトランティック (FC)",
+    route: "🇺🇸 ANA 日本⇔米国西海岸",
+    miles: "52,500", unit: "ビジネス片道（F 72,500）",
+    fuel: "燃油別途", book: "電話予約のみ",
+    trick: "通年固定。特にファースト72,500MはANAハイシーズン（約半額）と比べて破格。",
+    earn: "マリオット移行／バイマイル",
+    warn: "ANAファーストの提携開放枠は極めて少ないため早期・直前狙い。"
+  },
+  {
+    area: "long", zero: 0,
+    prog: "ヴァージン・アトランティック (FC)",
+    route: "🇪🇺🇺🇸 ANA 日本⇔欧州・米国東部",
+    miles: "60,000", unit: "ビジネス片道（F 85,000）",
+    fuel: "燃油別途", book: "電話予約のみ",
+    trick: "ANAハイシーズン（C 90,000 / F 165,000）に対してほぼ半額のマイルで乗れる。",
+    earn: "マリオット移行／バイマイル",
+    warn: "電話予約のみ・空席は1席単位の争奪戦。"
+  },
+  {
+    area: "long", zero: 0,
+    prog: "フィンエアー (Finnair Plus Avios)",
+    route: "🇫🇮 日本（関空・東京・名古屋）⇔ ヘルシンキ＋北欧無料",
+    miles: "62,500", unit: "ビジネス片道（通年固定）",
+    fuel: "諸税+約2万円", book: "Web（Avios 1:1移行）",
+    trick: "北欧（ストックホルム等Zone 1）への乗継は追加Avios無料。カタールAvios 70%ボーナスをBA経由で1:1移行すれば片道約13.5万円＋諸税で欧州ビジネス。毎便T-355日にビジネス2席確定開放。",
+    earn: "マリオット移行／バイマイル（カタールAvios 70%ボーナス → BA経由1:1移行）",
+    warn: "カタール⇔フィンエアーは直接繋げないため、必ずBAアカウントをハブに1:1移動する（各アカウント開設30日以上必要）。"
+  },
+  {
+    area: "long", zero: 0,
+    prog: "イベリア航空 (Iberia Club Avios)",
+    route: "🇪🇸 成田 ⇔ マドリード 直行便",
+    miles: "70,500", unit: "ビジネス片道",
+    fuel: "諸税少額", book: "Web（Avios 1:1移行）",
+    trick: "同じ便でもBA経由(108,250 Avios)より約3.8万Avios安い。カタールAviosから1:1移行してスペイン直行・南米への踏み台にも使える。",
+    earn: "マリオット移行／バイマイル（カタールAvios等 → BA経由で1:1即時移行）",
+    warn: "夏休み（7・8月）や年末年始などのピーク日は103,500 Aviosに上がる。"
+  },
+  {
+    area: "latam", zero: 0,
+    prog: "Avios (イベリア / カタール)",
+    route: "🇧🇷🇵🇪 成田→マドリード(70.5k)＋マドリード→南米(50.5k〜60.5k)",
+    miles: "121,000〜", unit: "ビジネス片道合計（オフピーク）",
+    fuel: "諸税少額", book: "Web（Avios 1:1移行）",
+    trick: "サンパウロ・ボゴタは50,500、ブエノスアイレス・リマ等は50,500〜60,500 Avios。カタール70%ボーナスで仕込んで1:1移行すれば片道約26〜28万円台＋スペイン滞在も無料。",
+    earn: "マリオット移行／バイマイル（カタールAvios 70%ボーナス購入 → BA経由でイベリアへ1:1即時移行）",
+    warn: "両アカウント開設30日以上が必要。夏休み・年末年始はピーク料金になる。"
+  },
+  {
+    area: "latam", zero: 1,
+    prog: "アラスカ (Atmos) / AA",
+    route: "🇧🇷🇦🇷 日本→米国(52.5〜60k)＋マイアミ/NY→南米(50〜57.5k)",
+    miles: "102,500〜", unit: "ビジネス片道合計",
+    fuel: "南米区間・燃油ゼロ", book: "Web / 電話",
+    trick: "マイアミ/NY→サンパウロ・ブエノスアイレス・サンティアゴはアラスカ50,000M（諸税約$25）／AA 57,500M。ボゴタならアラスカ25,000M・リマはAA 30,000Mと破格。",
+    earn: "マリオット移行／バイマイル（アラスカ・AA）／VS×ANA（日本→米国）",
+    warn: "別切り発券のため、米国での乗継時間（1泊等）に余裕を持たせること。"
+  },
+  {
+    area: "latam", zero: 1,
+    prog: "アメリカン航空 (AAdvantage)",
+    route: "🇧🇷 日本→ドーハ(40k)＋ドーハ→サンパウロ(70〜90k)",
+    miles: "110,000〜", unit: "ビジネス片道合計（Qsuite）",
+    fuel: "燃油完全ゼロ", book: "Web / 電話",
+    trick: "世界最高峰Qsuiteを2本（合計約27時間超）乗り継いで南米へ。燃油ゼロで諸税も数千円〜1万円程度に抑えられる。",
+    earn: "マリオット移行（純粋3:1）／バイマイル",
+    warn: "ドーハ→サンパウロは2026年12月実測90,000M前後。人気路線のため空席確保が鍵。"
+  },
+  {
+    area: "latam", zero: 1,
+    prog: "エア・カナダ (Aeroplan)",
+    route: "🇧🇷🇨🇴 スタアラ 日本⇔南米（11,001mi以上）",
+    miles: "140,000", unit: "ビジネス片道（+5kで45日滞在可）",
+    fuel: "燃油完全ゼロ", book: "Web（提携手数料CA$39）",
+    trick: "2枚切りと違い1枚の航空券で乗継保証がつく。+5,000Mでトロント・ヒューストン・アディスアベバ等に最大45日ストップオーバー可能。",
+    earn: "マリオット移行／バイマイル（12/11まで最大100%）",
+    warn: "2026年6月改定で11,001mi以上は140,000M（11,000mi以内なら90,000M）。"
+  },
+  {
+    area: "asia", zero: 1,
+    prog: "ユナイテッド航空 (MileagePlus)",
+    route: "🇯🇵 ANA国内線（伊丹⇔羽田/福岡 6k・羽田⇔那覇 8k）",
+    miles: "6,000〜", unit: "エコノミー片道（遠回り乗継も同額）",
+    fuel: "燃油完全ゼロ", book: "Web（当日発券OK）",
+    trick: "ANAのハイシーズン（正月・GW）でもローシーズン並みの固定水準。遠回り乗継（羽田→松山→伊丹など）も同じ6,000Mで、当日発券OK・キャンセル完全無料。",
+    earn: "マリオット移行（3:1＋6万ptで+10,000Mボーナス）／バイマイル",
+    warn: "エアドゥ・ソラシド・スターフライヤー等のコードシェア便は発券不可。ノーショーのみ$125。"
+  },
+  {
+    area: "asia", zero: 1,
+    prog: "ANAマイレージクラブ",
+    route: "🇻🇳🇸🇬 ベトナム航空・SQ 日本⇔東南アジア",
+    miles: "60,000〜", unit: "ビジネス往復（60,000〜63,000M）",
+    fuel: "燃油完全ゼロ", book: "Web / 電話",
+    trick: "ANA自社便やタイ航空と違い、ベトナム航空とSQはANAマイルで発券しても燃油ゼロ。往復なら目的地外に1回無料ストップオーバー可（ハノイ経由ニャチャン等）。",
+    earn: "マリオット移行（3:1）／ANAカード・ポイ活（ソラシド・みずほ等）",
+    warn: "基本は往復発券（※片道発券も2025年6月から可能に）。"
+  }
+];
+
+let currentArea = "all";
+let onlyZero = false;
+
+function renderSweet() {
+  const grid = document.getElementById("sweet-grid");
+  const filtered = SWEET_SPOTS.filter(s => {
+    if (currentArea !== "all" && s.area !== currentArea) return false;
+    if (onlyZero && !s.zero) return false;
+    return true;
+  });
+  grid.innerHTML = filtered.map(s => `
+    <article class="card">
+      <div class="card-head">
+        <div class="prog">${s.prog}</div>
+        <span class="badge ${s.zero ? 'b-zero' : 'b-fee'}">${s.fuel}</span>
+      </div>
+      <div class="route">${s.route}</div>
+      <div class="miles-row">
+        <span class="miles-num">${s.miles}</span>
+        <span class="miles-unit">マイル / ${s.unit}</span>
+      </div>
+      <div class="badges">
+        <span class="badge b-info">予約: ${s.book}</span>
+      </div>
+      <div class="detail-box">
+        <p><strong>特徴：</strong>${s.trick}</p>
+        <p><strong>貯め方：</strong>${s.earn}</p>
+        <p><strong>注意：</strong>${s.warn}</p>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("sweet-grid").addEventListener("click", (e) => {
+  const link = e.target.closest("[data-jump-tab]");
+  if (!link) return;
+  const target = document.querySelector(`.tab-btn[data-tab="${link.dataset.jumpTab}"]`);
+  if (target) {
+    target.click();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.querySelectorAll(".filter-bar .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    if (chip.dataset.zero) {
+      onlyZero = !onlyZero;
+      chip.classList.toggle("active", onlyZero);
+    } else {
+      document.querySelectorAll(".filter-bar .chip[data-area]").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentArea = chip.dataset.area;
+    }
+    renderSweet();
+  });
+});
+
+// Calculator
+const cMiles = document.getElementById("c-miles");
+const cCents = document.getElementById("c-cents");
+const cFx = document.getElementById("c-fx");
+const cPreset = document.getElementById("c-preset");
+
+function updateCalc() {
+  const m = Math.max(0, parseFloat(cMiles.value) || 0);
+  const c = Math.max(0, parseFloat(cCents.value) || 0);
+  const fx = Math.max(1, parseFloat(cFx.value) || 155);
+  const usd = (m * c) / 100;
+  const yen = Math.round(usd * fx);
+  const perMile = m > 0 ? (yen / m).toFixed(2) : "0.00";
+  document.getElementById("c-yen").textContent = "約 " + yen.toLocaleString("ja-JP") + " 円";
+  document.getElementById("c-usd").textContent = "US$" + usd.toFixed(2) + "（約" + perMile + "円/マイル）";
+}
+function applyPresetAndCalc() {
+  const m = Math.max(0, parseFloat(cMiles.value) || 0);
+  const idx = cPreset.value;
+  const tierInfoEl = document.getElementById("c-tier-info");
+  if (idx !== "" && cPreset._presets && cPreset._presets[idx]) {
+    const sale = cPreset._presets[idx];
+    const res = resolveTier(sale, m);
+    if (res) {
+      cCents.value = res.tier.cents.toFixed(2);
+      const nextMinTotal = res.nextTier ? Math.round(res.nextTier.min_base * (1 + res.nextTier.bonus / 100)) : null;
+      let msg = `<strong>適用ティア：</strong>${res.tier.bonus}%ボーナス（${res.tier.cents.toFixed(2)}¢/M）`;
+      if (nextMinTotal) {
+        msg += ` ｜ 受取 ${nextMinTotal.toLocaleString("ja-JP")}M〜で <strong>${res.nextTier.bonus}%（${res.nextTier.cents.toFixed(2)}¢）</strong>`;
+      }
+      tierInfoEl.innerHTML = msg;
+      tierInfoEl.style.display = "block";
+    } else if (sale.preset_cents) {
+      cCents.value = sale.preset_cents;
+      tierInfoEl.innerHTML = `<strong>適用単価：</strong>${sale.preset_label || sale.prog}（段階別ティア情報なし）`;
+      tierInfoEl.style.display = "block";
+    }
+  } else {
+    tierInfoEl.style.display = "none";
+  }
+  updateCalc();
+}
+
+cPreset.addEventListener("change", applyPresetAndCalc);
+cMiles.addEventListener("input", applyPresetAndCalc);
+cFx.addEventListener("input", updateCalc);
+cCents.addEventListener("input", () => {
+  cPreset.value = "";
+  document.getElementById("c-tier-info").style.display = "none";
+  updateCalc();
+});
+
+// Saved request fields (1 key per field in localStorage)
+document.querySelectorAll("[data-save]").forEach(el => {
+  const key = el.dataset.save;
+  const saved = localStorage.getItem(key);
+  if (saved !== null) el.value = saved;
+  const ev = el.tagName === "SELECT" ? "change" : "input";
+  el.addEventListener(ev, () => {
+    localStorage.setItem(key, el.value);
+  });
+});
+
+const DEFAULT_SALES_DATA = {
+  updated_at: "2026/12/4 12:05",
+  usdjpy: 160.74,
+  sales: [
+    {
+      prog: "カタール Avios", badge: "あと3日", badge_type: "warn",
+      detail: "最大70%ボーナス（最安1.35¢）\nBA/イベリア/AYと1:1即時移行可",
+      deadline: "12/7 05:59", ended: false,
+      preset_label: "カタール Avios (最大70%)", preset_cents: 1.35,
+      tiers: [
+        { min_base: 1000, bonus: 0, cents: 2.80 },
+        { min_base: 3000, bonus: 30, cents: 1.92 },
+        { min_base: 11000, bonus: 50, cents: 1.53 },
+        { min_base: 21000, bonus: 70, cents: 1.35 }
+      ]
+    },
+    {
+      prog: "Aeroplan", badge: "あと6日", badge_type: "info",
+      detail: "最大100%ボーナス（約1.31¢）\nスターアライアンス燃油ゼロ",
+      deadline: "12/11 16:59", ended: false,
+      preset_label: "Aeroplan (最大100%)", preset_cents: 1.31,
+      tiers: [
+        { min_base: 2000, bonus: 0, cents: 2.62 },
+        { min_base: 5000, bonus: 50, cents: 1.75 },
+        { min_base: 30000, bonus: 75, cents: 1.50 },
+        { min_base: 90000, bonus: 100, cents: 1.31 }
+      ]
+    },
+    {
+      prog: "アラスカ Atmos", badge: "", badge_type: "",
+      detail: "最大90〜100%ボーナス（約1.88¢〜）\n※登録後10日間は購入不可",
+      deadline: "12/20 16:59", ended: false,
+      preset_label: "アラスカ Atmos (最大100%)", preset_cents: 1.88, default_preset: true,
+      tiers: [
+        { min_base: 1000, bonus: 0, cents: 3.76 },
+        { min_base: 5000, bonus: 80, cents: 2.09 },
+        { min_base: 15000, bonus: 90, cents: 1.98 },
+        { min_base: 30000, bonus: 100, cents: 1.88 }
+      ]
+    },
+    {
+      prog: "Flying Blue", badge: "", badge_type: "",
+      detail: "最大80%ボーナス（税込1.82¢）\n12月KIX-欧州ビジネス25%OFF連動",
+      deadline: "12/22 07:59", ended: false,
+      preset_label: "Flying Blue (最大80%)", preset_cents: 1.82
+    },
+    {
+      prog: "ヴァージン FC", badge: "", badge_type: "",
+      detail: "最大80%ボーナス（US 1.39¢）\nANAファースト/ビジネス用",
+      deadline: "2027/1/1 08:59", ended: false,
+      preset_label: "ヴァージン FC (最大80% US)", preset_cents: 1.39,
+      tiers: [
+        { min_base: 1000, bonus: 0, cents: 3.05 },
+        { min_base: 5000, bonus: 20, cents: 2.13 },
+        { min_base: 40000, bonus: 50, cents: 1.69 },
+        { min_base: 80000, bonus: 70, cents: 1.48 },
+        { min_base: 125000, bonus: 80, cents: 1.39 }
+      ]
+    },
+    { prog: "アメリカン AA", badge: "", badge_type: "", detail: "最大50%オフ", deadline: "12/3 終了済", ended: true }
+  ]
+};
+
+let activeSalesList = DEFAULT_SALES_DATA.sales;
+
+function escHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function resolveTier(sale, targetMiles) {
+  if (!sale || !Array.isArray(sale.tiers) || sale.tiers.length === 0) return null;
+  const tiers = [...sale.tiers].sort((a, b) => a.min_base - b.min_base);
+  // 必要マイル数 targetMiles を達成できる最初のティア（または最小ティア）を探す
+  let matched = tiers[0];
+  let matchedIdx = 0;
+  for (let i = tiers.length - 1; i >= 0; i--) {
+    const minTotal = tiers[i].min_base * (1 + tiers[i].bonus / 100);
+    if (targetMiles >= minTotal) {
+      matched = tiers[i];
+      matchedIdx = i;
+      break;
+    }
+  }
+  const nextTier = matchedIdx + 1 < tiers.length ? tiers[matchedIdx + 1] : null;
+  return { tier: matched, nextTier };
+}
+
+function renderSales() {
+  let data = DEFAULT_SALES_DATA;
+  let fxRate = null;
+  try {
+    const raw = localStorage.getItem("miles_sales_json");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.sales)) data = parsed;
+      if (parsed && parsed.usdjpy) fxRate = parsed.usdjpy;
+    }
+  } catch (e) {}
+  if (fxRate) {
+    cFx.value = fxRate;
+  }
+
+  const titleEl = document.getElementById("sales-title");
+  if (titleEl && data.updated_at) {
+    titleEl.textContent = "🔥 バイマイル・移行セール状況（" + data.updated_at + "時点）";
+  }
+
+  const tbody = document.getElementById("sales-tbody");
+  if (tbody) {
+    tbody.innerHTML = data.sales.map(s => {
+      const badgeCls = s.badge_type === "warn" ? "b-warn" : (s.badge_type === "zero" ? "b-zero" : "b-info");
+      const badgeHtml = s.badge ? `<br><span class="badge ${badgeCls}">${escHtml(s.badge)}</span>` : "";
+      const detailHtml = escHtml(s.detail).replace(/\n/g, "<br>");
+      if (s.ended) {
+        return `<tr><td style="color:var(--text-sub);">${escHtml(s.prog)}</td><td style="color:var(--text-sub);">${detailHtml}</td><td style="color:var(--text-sub);">${escHtml(s.deadline)}</td></tr>`;
+      }
+      return `<tr><td><strong>${escHtml(s.prog)}</strong>${badgeHtml}</td><td>${detailHtml}</td><td><strong>${escHtml(s.deadline)}</strong></td></tr>`;
+    }).join("");
+  }
+
+  activeSalesList = data.sales;
+  const presetEl = document.getElementById("c-preset");
+  if (presetEl) {
+    const presets = data.sales.filter(s => !s.ended && (s.preset_cents || (s.tiers && s.tiers.length)));
+    if (presets.length > 0) {
+      let opts = '<option value="">カスタム入力</option>';
+      let selectedIdx = "";
+      presets.forEach((p, idx) => {
+        const sel = p.default_preset ? " selected" : "";
+        if (p.default_preset) selectedIdx = String(idx);
+        opts += `<option value="${idx}"${sel}>${escHtml(p.preset_label || p.prog)}</option>`;
+      });
+      presetEl.innerHTML = opts;
+      presetEl._presets = presets;
+      if (selectedIdx !== "") presetEl.value = selectedIdx;
+    }
+  }
+}
+
+renderSales();
+renderSweet();
+applyPresetAndCalc();
+</script>
+</body>
+</html>

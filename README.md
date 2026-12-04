@@ -44,6 +44,14 @@
 
 `data/sales.json` の取得に失敗した場合は、ページ内蔵のデフォルトデータで表示されます。
 
+## Pickleユーザー向け配布ファイル
+
+`miles-hack-dashboard-pickle.html` は、Pickleを使っている人に配布するための単体HTMLです（セール情報もファイル内蔵なので、この1枚だけで動きます）。
+
+1. `miles-hack-dashboard-pickle.html` をダウンロードする
+2. 自分のPickleのチャットに添付して「このHTMLでミニアプリを作って」と送る
+3. 検索ボタン付きの自分専用ミニアプリとして使えます
+
 ## メモ
 
 - ビルド不要。`index.html` と `data/sales.json` をそのまま置くだけで動きます。
