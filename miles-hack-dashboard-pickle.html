@@ -10,36 +10,38 @@
     --surface: #ffffff;
     --surface-sub: #f0f2f5;
     --text: #111827;
-    --text-sub: #4b5563;
+    --text-sub: #111827;
     --border: #e5e7eb;
-    --accent: #0f4c81;
-    --accent-soft: #e8f0f8;
-    --green: #047857;
-    --green-soft: #ecfdf5;
-    --amber: #b45309;
-    --amber-soft: #fffbeb;
-    --red: #b91c1c;
-    --red-soft: #fef2f2;
-    --radius: 14px;
-    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --accent: #143d2b;
+    --accent-fg: #ffffff;
+    --accent-soft: #e3ebe6;
+    --green: #143d2b;
+    --green-soft: #e3ebe6;
+    --amber: #78350f;
+    --amber-soft: #f5ebd6;
+    --red: #7f1d1d;
+    --red-soft: #f5e2e0;
+    --radius: 6px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f1115;
-      --surface: #181b22;
-      --surface-sub: #222631;
-      --text: #f3f4f6;
-      --text-sub: #9ca3af;
-      --border: #2d3340;
-      --accent: #60a5fa;
-      --accent-soft: #1e293b;
-      --green: #34d399;
-      --green-soft: #064e3b;
-      --amber: #fbbf24;
-      --amber-soft: #451a03;
-      --red: #f87171;
-      --red-soft: #450a0a;
-      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --bg: #121512;
+      --surface: #1a1f1b;
+      --surface-sub: #232924;
+      --text: #f3efe6;
+      --text-sub: #d6cfc2;
+      --border: #333b34;
+      --accent: #c8a96e;
+      --accent-fg: #121512;
+      --accent-soft: #262e27;
+      --green: #d6cfc2;
+      --green-soft: #262e27;
+      --amber: #e2c792;
+      --amber-soft: #2b2419;
+      --red: #f4a3a3;
+      --red-soft: #3b1818;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -64,6 +66,8 @@
     align-items: flex-end;
     gap: 8px;
     margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
   }
   h1 {
     margin: 0;
@@ -79,10 +83,11 @@
   .tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    gap: 4px;
     background: var(--surface-sub);
+    border: 1px solid var(--border);
     padding: 4px;
-    border-radius: 12px;
+    border-radius: 8px;
     margin-bottom: 14px;
     position: sticky;
     top: 8px;
@@ -94,9 +99,9 @@
     background: transparent;
     color: var(--text-sub);
     font-size: 12px;
-    font-weight: 600;
-    padding: 9px 4px;
-    border-radius: 9px;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 6px;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
     white-space: nowrap;
@@ -104,9 +109,8 @@
     text-overflow: ellipsis;
   }
   .tab-btn.active {
-    background: var(--surface);
-    color: var(--accent);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    background: var(--accent);
+    color: var(--accent-fg);
   }
   .panel { display: none; }
   .panel.active { display: block; }
@@ -124,18 +128,15 @@
     background: var(--surface);
     color: var(--text-sub);
     font-size: 12px;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 999px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
     cursor: pointer;
   }
   .chip.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-fg);
     border-color: var(--accent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .chip.active { color: #0f1115; }
   }
 
   /* Grid & Cards */
@@ -151,6 +152,7 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
     border-radius: var(--radius);
     padding: 14px;
     box-shadow: var(--shadow);
@@ -182,13 +184,14 @@
     display: inline-block;
     font-size: 11px;
     font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
   }
   .b-zero { background: var(--green-soft); color: var(--green); }
   .b-fee { background: var(--amber-soft); color: var(--amber); }
-  .b-warn { background: var(--red-soft); color: var(--red); }
-  .b-info { background: var(--accent-soft); color: var(--accent); }
+  .b-warn { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+  .b-info { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
   .miles-row {
     display: flex;
@@ -200,13 +203,14 @@
     font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
   }
   .miles-unit { font-size: 12px; color: var(--text-sub); font-weight: 600; }
   .sub-text { font-size: 13px; color: var(--text-sub); margin: 4px 0 0; }
   .detail-box {
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px dashed var(--border);
+    border-top: 1px solid var(--border);
     font-size: 13px;
   }
   .detail-box p { margin: 4px 0; }
@@ -265,7 +269,7 @@
     width: 100%;
     padding: 9px 10px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
     background: var(--surface-sub);
     color: var(--text);
     font-size: 14px;
@@ -273,8 +277,10 @@
   }
   .field-full { grid-column: 1 / -1; }
   .calc-result {
-    background: var(--accent-soft);
-    border-radius: 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
     padding: 12px 14px;
     display: flex;
     flex-wrap: wrap;
@@ -323,7 +329,8 @@
     align-items: center;
     padding: 10px 12px;
     background: var(--surface-sub);
-    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
     color: var(--text);
     text-decoration: none;
     font-weight: 600;
@@ -335,19 +342,17 @@
     text-align: center;
     padding: 12px 16px;
     background: var(--accent);
-    color: #fff;
-    border-radius: 12px;
+    color: var(--accent-fg);
+    border-radius: 6px;
     text-decoration: none;
     font-weight: 700;
     font-size: 14px;
     margin-top: 12px;
   }
-  @media (prefers-color-scheme: dark) {
-    .prompt-btn { color: #0f1115; }
-  }
   .note-box {
     background: var(--surface-sub);
-    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
     padding: 10px 12px;
     font-size: 12.5px;
     color: var(--text-sub);
@@ -541,7 +546,7 @@
         </label>
       </div>
       <a class="prompt-btn" href="prompt:マイルハックダッシュボードに入力した条件で、お得な特典航空券のルートと空席を検索してください。">
-        🔍 この条件でエージェントに検索を頼む
+        💬 この条件でルート・空席検索を頼む
       </a>
     </div>
 
