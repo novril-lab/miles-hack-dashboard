@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026/12/4 12:05",
-  "usdjpy": 160.74,
+  "updated_at": "2026/12/5 12:05",
+  "usdjpy": 160.73,
   "sales": [
     {
       "prog": "カタール Avios",
-      "badge": "あと3日",
+      "badge": "あと2日",
       "badge_type": "warn",
       "detail": "最大70%ボーナス（最安1.35¢）\nBA/イベリア/AYと1:1即時移行可",
       "deadline": "12/7 05:59",
@@ -20,7 +20,7 @@
     },
     {
       "prog": "Aeroplan",
-      "badge": "あと6日",
+      "badge": "あと5日",
       "badge_type": "info",
       "detail": "最大100%ボーナス（約1.31¢）\nスターアライアンス燃油ゼロ",
       "deadline": "12/11 16:59",
