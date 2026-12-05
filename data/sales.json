@@ -43,7 +43,6 @@
       "ended": false,
       "preset_label": "アラスカ Atmos (最大100%)",
       "preset_cents": 1.88,
-      "default_preset": true,
       "tiers": [
         { "min_base": 1000, "bonus": 0, "cents": 3.76 },
         { "min_base": 5000, "bonus": 80, "cents": 2.09 },
