@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026/12/6 12:05",
-  "usdjpy": 160.74,
+  "updated_at": "2026/12/7 12:04",
+  "usdjpy": 160.72,
   "sales": [
     {
       "prog": "カタール Avios",
-      "badge": "あと1日",
-      "badge_type": "warn",
+      "badge": "",
+      "badge_type": "",
       "detail": "最大70%ボーナス（最安1.35¢）\nBA/イベリア/AYと1:1即時移行可",
-      "deadline": "12/7 05:59",
-      "ended": false,
+      "deadline": "12/7 終了済",
+      "ended": true,
       "preset_label": "カタール Avios (最大70%)",
       "preset_cents": 1.35,
       "tiers": [
@@ -20,7 +20,7 @@
     },
     {
       "prog": "エアカナダ Aeroplan",
-      "badge": "あと5日",
+      "badge": "あと4日",
       "badge_type": "info",
       "detail": "最大100%ボーナス（約1.31¢）",
       "deadline": "12/11 16:59",
