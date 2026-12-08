@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026/12/7 12:04",
-  "usdjpy": 160.72,
+  "updated_at": "2026/12/8 12:06",
+  "usdjpy": 160.36,
   "sales": [
     {
       "prog": "カタール Avios",
@@ -20,8 +20,8 @@
     },
     {
       "prog": "エアカナダ Aeroplan",
-      "badge": "あと4日",
-      "badge_type": "info",
+      "badge": "あと3日",
+      "badge_type": "warn",
       "detail": "最大100%ボーナス（約1.31¢）",
       "deadline": "12/11 16:59",
       "ended": false,
