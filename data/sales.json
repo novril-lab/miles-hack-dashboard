@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026/12/8 12:06",
-  "usdjpy": 160.36,
+  "updated_at": "2026/12/9 12:06",
+  "usdjpy": 160.66,
   "sales": [
     {
       "prog": "カタール Avios",
@@ -20,7 +20,7 @@
     },
     {
       "prog": "エアカナダ Aeroplan",
-      "badge": "あと3日",
+      "badge": "あと2日",
       "badge_type": "warn",
       "detail": "最大100%ボーナス（約1.31¢）",
       "deadline": "12/11 16:59",
@@ -76,6 +76,30 @@
         { "min_base": 80000, "bonus": 70, "cents": 1.48 },
         { "min_base": 125000, "bonus": 80, "cents": 1.39 }
       ]
+    },
+    {
+      "prog": "Amex→Marriott",
+      "badge": "あと2日",
+      "badge_type": "warn",
+      "detail": "35%増量（1,000→1,350P）\n※ホテル向け。航空券には使えない",
+      "deadline": "12/10 米国時間",
+      "ended": false
+    },
+    {
+      "prog": "Amex→Avianca",
+      "badge": "",
+      "badge_type": "",
+      "detail": "10%増量（1,000→1,100マイル）",
+      "deadline": "12/16 米国時間",
+      "ended": false
+    },
+    {
+      "prog": "Amex→JAL",
+      "badge": "",
+      "badge_type": "",
+      "detail": "10%レートアップ（2,500→1,100マイル）\n※要参加登録・日本在住JMB会員",
+      "deadline": "12/31 23:59",
+      "ended": false
     },
     {
       "prog": "アメリカン AA",
