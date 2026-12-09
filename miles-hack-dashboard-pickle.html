@@ -975,9 +975,11 @@ function renderSales() {
     titleEl.textContent = "バイマイル・移行セール状況（" + data.updated_at + "時点）";
   }
 
+  const sortedSales = [...data.sales].sort((a, b) => (a.ended ? 1 : 0) - (b.ended ? 1 : 0));
+
   const tbody = document.getElementById("sales-tbody");
   if (tbody) {
-    tbody.innerHTML = data.sales.map(s => {
+    tbody.innerHTML = sortedSales.map(s => {
       const badgeCls = s.badge_type === "warn" ? "b-warn" : (s.badge_type === "zero" ? "b-zero" : "b-info");
       const badgeHtml = s.badge ? `<br><span class="badge ${badgeCls}">${escHtml(s.badge)}</span>` : "";
       const detailHtml = escHtml(s.detail).replace(/\n/g, "<br>");

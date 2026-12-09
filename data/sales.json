@@ -3,22 +3,6 @@
   "usdjpy": 160.66,
   "sales": [
     {
-      "prog": "カタール Avios",
-      "badge": "",
-      "badge_type": "",
-      "detail": "最大70%ボーナス（最安1.35¢）\nBA/イベリア/AYと1:1即時移行可",
-      "deadline": "12/7 終了済",
-      "ended": true,
-      "preset_label": "カタール Avios (最大70%)",
-      "preset_cents": 1.35,
-      "tiers": [
-        { "min_base": 1000, "bonus": 0, "cents": 2.80 },
-        { "min_base": 3000, "bonus": 30, "cents": 1.92 },
-        { "min_base": 11000, "bonus": 50, "cents": 1.53 },
-        { "min_base": 21000, "bonus": 70, "cents": 1.35 }
-      ]
-    },
-    {
       "prog": "エアカナダ Aeroplan",
       "badge": "あと2日",
       "badge_type": "warn",
@@ -100,6 +84,22 @@
       "detail": "10%レートアップ（2,500→1,100マイル）\n※要参加登録・日本在住JMB会員",
       "deadline": "12/31 23:59",
       "ended": false
+    },
+    {
+      "prog": "カタール Avios",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大70%ボーナス（最安1.35¢）\nBA/イベリア/AYと1:1即時移行可",
+      "deadline": "12/7 終了済",
+      "ended": true,
+      "preset_label": "カタール Avios (最大70%)",
+      "preset_cents": 1.35,
+      "tiers": [
+        { "min_base": 1000, "bonus": 0, "cents": 2.80 },
+        { "min_base": 3000, "bonus": 30, "cents": 1.92 },
+        { "min_base": 11000, "bonus": 50, "cents": 1.53 },
+        { "min_base": 21000, "bonus": 70, "cents": 1.35 }
+      ]
     },
     {
       "prog": "アメリカン AA",
