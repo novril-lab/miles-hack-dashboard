@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026/12/9 12:06",
-  "usdjpy": 160.66,
+  "updated_at": "2026/12/10 12:06",
+  "usdjpy": 161.12,
   "sales": [
     {
       "prog": "エアカナダ Aeroplan",
-      "badge": "あと2日",
+      "badge": "あと1日",
       "badge_type": "warn",
       "detail": "最大100%ボーナス（約1.31¢）",
       "deadline": "12/11 16:59",
@@ -17,6 +17,55 @@
         { "min_base": 30000, "bonus": 75, "cents": 1.50 },
         { "min_base": 90000, "bonus": 100, "cents": 1.31 }
       ]
+    },
+    {
+      "prog": "カタール Avios",
+      "badge": "あと2日",
+      "badge_type": "warn",
+      "detail": "最大50%ボーナス（最安1.53¢）\nBA/イベリア/AYと1:1即時移行可",
+      "deadline": "12/12 05:59",
+      "ended": false,
+      "preset_label": "カタール Avios (最大50%)",
+      "preset_cents": 1.53,
+      "tiers": [
+        { "min_base": 1000, "bonus": 0, "cents": 2.80 },
+        { "min_base": 3000, "bonus": 20, "cents": 2.33 },
+        { "min_base": 6000, "bonus": 20, "cents": 2.08 },
+        { "min_base": 11000, "bonus": 20, "cents": 2.00 },
+        { "min_base": 16000, "bonus": 30, "cents": 1.85 },
+        { "min_base": 26000, "bonus": 30, "cents": 1.77 },
+        { "min_base": 42000, "bonus": 50, "cents": 1.53 }
+      ]
+    },
+    {
+      "prog": "Amex→Marriott",
+      "badge": "今日まで",
+      "badge_type": "warn",
+      "detail": "35%増量（1,000→1,350P）\n※ホテル向け。航空券には使えない",
+      "deadline": "12/10 米国時間",
+      "ended": false
+    },
+    {
+      "prog": "Marriott Bonvoy",
+      "badge": "あと5日",
+      "badge_type": "warn",
+      "detail": "45%ボーナス（0.86¢/P）\n2,000P以上購入で適用",
+      "deadline": "12/15 13:59",
+      "ended": false,
+      "preset_label": "Marriott Bonvoy (45%)",
+      "preset_cents": 0.86,
+      "tiers": [
+        { "min_base": 1000, "bonus": 0, "cents": 1.25 },
+        { "min_base": 2000, "bonus": 45, "cents": 0.86 }
+      ]
+    },
+    {
+      "prog": "Amex→Avianca",
+      "badge": "",
+      "badge_type": "",
+      "detail": "10%増量（1,000→1,100マイル）",
+      "deadline": "12/16 米国時間",
+      "ended": false
     },
     {
       "prog": "アラスカ Atmos",
@@ -45,6 +94,14 @@
       "preset_cents": 1.82
     },
     {
+      "prog": "Amex→JAL",
+      "badge": "",
+      "badge_type": "",
+      "detail": "10%レートアップ（2,500→1,100マイル）\n※要参加登録・日本在住JMB会員",
+      "deadline": "12/31 23:59",
+      "ended": false
+    },
+    {
       "prog": "ヴァージン FC",
       "badge": "",
       "badge_type": "",
@@ -62,43 +119,19 @@
       ]
     },
     {
-      "prog": "Amex→Marriott",
-      "badge": "あと2日",
-      "badge_type": "warn",
-      "detail": "35%増量（1,000→1,350P）\n※ホテル向け。航空券には使えない",
-      "deadline": "12/10 米国時間",
-      "ended": false
-    },
-    {
-      "prog": "Amex→Avianca",
+      "prog": "ユナイテッド UA",
       "badge": "",
       "badge_type": "",
-      "detail": "10%増量（1,000→1,100マイル）",
-      "deadline": "12/16 米国時間",
-      "ended": false
-    },
-    {
-      "prog": "Amex→JAL",
-      "badge": "",
-      "badge_type": "",
-      "detail": "10%レートアップ（2,500→1,100マイル）\n※要参加登録・日本在住JMB会員",
-      "deadline": "12/31 23:59",
-      "ended": false
-    },
-    {
-      "prog": "カタール Avios",
-      "badge": "",
-      "badge_type": "",
-      "detail": "最大70%ボーナス（最安1.35¢）\nBA/イベリア/AYと1:1即時移行可",
-      "deadline": "12/7 終了済",
-      "ended": true,
-      "preset_label": "カタール Avios (最大70%)",
-      "preset_cents": 1.35,
+      "detail": "最大90〜100%ボーナス（90%時 1.98¢）\n※対象者限定オファー",
+      "deadline": "2027/1/1 14:59",
+      "ended": false,
+      "preset_label": "ユナイテッド UA (90%)",
+      "preset_cents": 1.98,
       "tiers": [
-        { "min_base": 1000, "bonus": 0, "cents": 2.80 },
-        { "min_base": 3000, "bonus": 30, "cents": 1.92 },
-        { "min_base": 11000, "bonus": 50, "cents": 1.53 },
-        { "min_base": 21000, "bonus": 70, "cents": 1.35 }
+        { "min_base": 2000, "bonus": 0, "cents": 3.76 },
+        { "min_base": 5000, "bonus": 30, "cents": 2.89 },
+        { "min_base": 10000, "bonus": 60, "cents": 2.35 },
+        { "min_base": 20000, "bonus": 90, "cents": 1.98 }
       ]
     },
     {
