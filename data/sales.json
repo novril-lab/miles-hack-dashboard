@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026/12/10 12:06",
-  "usdjpy": 161.12,
+  "updated_at": "2026/12/11 12:06",
+  "usdjpy": 161.43,
   "sales": [
     {
       "prog": "エアカナダ Aeroplan",
-      "badge": "あと1日",
+      "badge": "今日まで",
       "badge_type": "warn",
       "detail": "最大100%ボーナス（約1.31¢）",
       "deadline": "12/11 16:59",
@@ -20,7 +20,7 @@
     },
     {
       "prog": "カタール Avios",
-      "badge": "あと2日",
+      "badge": "あと1日",
       "badge_type": "warn",
       "detail": "最大50%ボーナス（最安1.53¢）\nBA/イベリア/AYと1:1即時移行可",
       "deadline": "12/12 05:59",
@@ -38,16 +38,8 @@
       ]
     },
     {
-      "prog": "Amex→Marriott",
-      "badge": "今日まで",
-      "badge_type": "warn",
-      "detail": "35%増量（1,000→1,350P）\n※ホテル向け。航空券には使えない",
-      "deadline": "12/10 米国時間",
-      "ended": false
-    },
-    {
       "prog": "Marriott Bonvoy",
-      "badge": "あと5日",
+      "badge": "あと4日",
       "badge_type": "warn",
       "detail": "45%ボーナス（0.86¢/P）\n2,000P以上購入で適用",
       "deadline": "12/15 13:59",
@@ -60,9 +52,17 @@
       ]
     },
     {
+      "prog": "Virgin Australia Velocity",
+      "badge": "あと4日",
+      "badge_type": "warn",
+      "detail": "最大40%オフ（5万〜25万P購入）\nANA/シンガポール航空等提携",
+      "deadline": "12/15",
+      "ended": false
+    },
+    {
       "prog": "Amex→Avianca",
-      "badge": "",
-      "badge_type": "",
+      "badge": "あと5日",
+      "badge_type": "warn",
       "detail": "10%増量（1,000→1,100マイル）",
       "deadline": "12/16 米国時間",
       "ended": false
@@ -102,6 +102,22 @@
       "ended": false
     },
     {
+      "prog": "Frontier Miles",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大150%ボーナス（約1.08¢）\n10,000マイル以上購入で適用",
+      "deadline": "12/31 13:59",
+      "ended": false,
+      "preset_label": "Frontier Miles (最大150%)",
+      "preset_cents": 1.08,
+      "tiers": [
+        { "min_base": 1000, "bonus": 0, "cents": 2.69 },
+        { "min_base": 2000, "bonus": 100, "cents": 1.35 },
+        { "min_base": 5000, "bonus": 120, "cents": 1.22 },
+        { "min_base": 10000, "bonus": 150, "cents": 1.08 }
+      ]
+    },
+    {
       "prog": "ヴァージン FC",
       "badge": "",
       "badge_type": "",
@@ -133,6 +149,14 @@
         { "min_base": 10000, "bonus": 60, "cents": 2.35 },
         { "min_base": 20000, "bonus": 90, "cents": 1.98 }
       ]
+    },
+    {
+      "prog": "Amex→Marriott",
+      "badge": "",
+      "badge_type": "",
+      "detail": "35%増量（1,000→1,350P）",
+      "deadline": "12/10 米国時間終了",
+      "ended": true
     },
     {
       "prog": "アメリカン AA",
