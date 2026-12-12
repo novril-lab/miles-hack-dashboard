@@ -1,45 +1,10 @@
 {
-  "updated_at": "2026/12/11 12:06",
-  "usdjpy": 161.43,
+  "updated_at": "2026/12/12 12:03",
+  "usdjpy": 161.32,
   "sales": [
     {
-      "prog": "エアカナダ Aeroplan",
-      "badge": "今日まで",
-      "badge_type": "warn",
-      "detail": "最大100%ボーナス（約1.31¢）",
-      "deadline": "12/11 16:59",
-      "ended": false,
-      "preset_label": "エアカナダ Aeroplan (最大100%)",
-      "preset_cents": 1.31,
-      "tiers": [
-        { "min_base": 2000, "bonus": 0, "cents": 2.62 },
-        { "min_base": 5000, "bonus": 50, "cents": 1.75 },
-        { "min_base": 30000, "bonus": 75, "cents": 1.50 },
-        { "min_base": 90000, "bonus": 100, "cents": 1.31 }
-      ]
-    },
-    {
-      "prog": "カタール Avios",
-      "badge": "あと1日",
-      "badge_type": "warn",
-      "detail": "最大50%ボーナス（最安1.53¢）\nBA/イベリア/AYと1:1即時移行可",
-      "deadline": "12/12 05:59",
-      "ended": false,
-      "preset_label": "カタール Avios (最大50%)",
-      "preset_cents": 1.53,
-      "tiers": [
-        { "min_base": 1000, "bonus": 0, "cents": 2.80 },
-        { "min_base": 3000, "bonus": 20, "cents": 2.33 },
-        { "min_base": 6000, "bonus": 20, "cents": 2.08 },
-        { "min_base": 11000, "bonus": 20, "cents": 2.00 },
-        { "min_base": 16000, "bonus": 30, "cents": 1.85 },
-        { "min_base": 26000, "bonus": 30, "cents": 1.77 },
-        { "min_base": 42000, "bonus": 50, "cents": 1.53 }
-      ]
-    },
-    {
       "prog": "Marriott Bonvoy",
-      "badge": "あと4日",
+      "badge": "あと3日",
       "badge_type": "warn",
       "detail": "45%ボーナス（0.86¢/P）\n2,000P以上購入で適用",
       "deadline": "12/15 13:59",
@@ -47,13 +12,21 @@
       "preset_label": "Marriott Bonvoy (45%)",
       "preset_cents": 0.86,
       "tiers": [
-        { "min_base": 1000, "bonus": 0, "cents": 1.25 },
-        { "min_base": 2000, "bonus": 45, "cents": 0.86 }
+        {
+          "min_base": 1000,
+          "bonus": 0,
+          "cents": 1.25
+        },
+        {
+          "min_base": 2000,
+          "bonus": 45,
+          "cents": 0.86
+        }
       ]
     },
     {
       "prog": "Virgin Australia Velocity",
-      "badge": "あと4日",
+      "badge": "あと3日",
       "badge_type": "warn",
       "detail": "最大40%オフ（5万〜25万P購入）\nANA/シンガポール航空等提携",
       "deadline": "12/15",
@@ -61,7 +34,7 @@
     },
     {
       "prog": "Amex→Avianca",
-      "badge": "あと5日",
+      "badge": "あと4日",
       "badge_type": "warn",
       "detail": "10%増量（1,000→1,100マイル）",
       "deadline": "12/16 米国時間",
@@ -77,10 +50,26 @@
       "preset_label": "アラスカ Atmos (最大100%)",
       "preset_cents": 1.88,
       "tiers": [
-        { "min_base": 1000, "bonus": 0, "cents": 3.76 },
-        { "min_base": 5000, "bonus": 80, "cents": 2.09 },
-        { "min_base": 15000, "bonus": 90, "cents": 1.98 },
-        { "min_base": 30000, "bonus": 100, "cents": 1.88 }
+        {
+          "min_base": 1000,
+          "bonus": 0,
+          "cents": 3.76
+        },
+        {
+          "min_base": 5000,
+          "bonus": 80,
+          "cents": 2.09
+        },
+        {
+          "min_base": 15000,
+          "bonus": 90,
+          "cents": 1.98
+        },
+        {
+          "min_base": 30000,
+          "bonus": 100,
+          "cents": 1.88
+        }
       ]
     },
     {
@@ -111,10 +100,26 @@
       "preset_label": "Frontier Miles (最大150%)",
       "preset_cents": 1.08,
       "tiers": [
-        { "min_base": 1000, "bonus": 0, "cents": 2.69 },
-        { "min_base": 2000, "bonus": 100, "cents": 1.35 },
-        { "min_base": 5000, "bonus": 120, "cents": 1.22 },
-        { "min_base": 10000, "bonus": 150, "cents": 1.08 }
+        {
+          "min_base": 1000,
+          "bonus": 0,
+          "cents": 2.69
+        },
+        {
+          "min_base": 2000,
+          "bonus": 100,
+          "cents": 1.35
+        },
+        {
+          "min_base": 5000,
+          "bonus": 120,
+          "cents": 1.22
+        },
+        {
+          "min_base": 10000,
+          "bonus": 150,
+          "cents": 1.08
+        }
       ]
     },
     {
@@ -127,11 +132,31 @@
       "preset_label": "ヴァージン FC (最大80% US)",
       "preset_cents": 1.39,
       "tiers": [
-        { "min_base": 1000, "bonus": 0, "cents": 3.05 },
-        { "min_base": 5000, "bonus": 20, "cents": 2.13 },
-        { "min_base": 40000, "bonus": 50, "cents": 1.69 },
-        { "min_base": 80000, "bonus": 70, "cents": 1.48 },
-        { "min_base": 125000, "bonus": 80, "cents": 1.39 }
+        {
+          "min_base": 1000,
+          "bonus": 0,
+          "cents": 3.05
+        },
+        {
+          "min_base": 5000,
+          "bonus": 20,
+          "cents": 2.13
+        },
+        {
+          "min_base": 40000,
+          "bonus": 50,
+          "cents": 1.69
+        },
+        {
+          "min_base": 80000,
+          "bonus": 70,
+          "cents": 1.48
+        },
+        {
+          "min_base": 125000,
+          "bonus": 80,
+          "cents": 1.39
+        }
       ]
     },
     {
@@ -144,10 +169,105 @@
       "preset_label": "ユナイテッド UA (90%)",
       "preset_cents": 1.98,
       "tiers": [
-        { "min_base": 2000, "bonus": 0, "cents": 3.76 },
-        { "min_base": 5000, "bonus": 30, "cents": 2.89 },
-        { "min_base": 10000, "bonus": 60, "cents": 2.35 },
-        { "min_base": 20000, "bonus": 90, "cents": 1.98 }
+        {
+          "min_base": 2000,
+          "bonus": 0,
+          "cents": 3.76
+        },
+        {
+          "min_base": 5000,
+          "bonus": 30,
+          "cents": 2.89
+        },
+        {
+          "min_base": 10000,
+          "bonus": 60,
+          "cents": 2.35
+        },
+        {
+          "min_base": 20000,
+          "bonus": 90,
+          "cents": 1.98
+        }
+      ]
+    },
+    {
+      "prog": "カタール Avios",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大50%ボーナス（最安1.53¢）\nBA/イベリア/AYと1:1即時移行可",
+      "deadline": "12/12 05:59 終了済",
+      "ended": true,
+      "preset_label": "カタール Avios (最大50%)",
+      "preset_cents": 1.53,
+      "tiers": [
+        {
+          "min_base": 1000,
+          "bonus": 0,
+          "cents": 2.8
+        },
+        {
+          "min_base": 3000,
+          "bonus": 20,
+          "cents": 2.33
+        },
+        {
+          "min_base": 6000,
+          "bonus": 20,
+          "cents": 2.08
+        },
+        {
+          "min_base": 11000,
+          "bonus": 20,
+          "cents": 2.0
+        },
+        {
+          "min_base": 16000,
+          "bonus": 30,
+          "cents": 1.85
+        },
+        {
+          "min_base": 26000,
+          "bonus": 30,
+          "cents": 1.77
+        },
+        {
+          "min_base": 42000,
+          "bonus": 50,
+          "cents": 1.53
+        }
+      ]
+    },
+    {
+      "prog": "エアカナダ Aeroplan",
+      "badge": "",
+      "badge_type": "",
+      "detail": "最大100%ボーナス（約1.31¢）",
+      "deadline": "12/11 16:59 終了済",
+      "ended": true,
+      "preset_label": "エアカナダ Aeroplan (最大100%)",
+      "preset_cents": 1.31,
+      "tiers": [
+        {
+          "min_base": 2000,
+          "bonus": 0,
+          "cents": 2.62
+        },
+        {
+          "min_base": 5000,
+          "bonus": 50,
+          "cents": 1.75
+        },
+        {
+          "min_base": 30000,
+          "bonus": 75,
+          "cents": 1.5
+        },
+        {
+          "min_base": 90000,
+          "bonus": 100,
+          "cents": 1.31
+        }
       ]
     },
     {
